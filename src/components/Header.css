@@ -1,0 +1,78 @@
+:root {
+  --primary: #023678;
+  --secondary: #55E2E9;
+  --accent: #006ca5;
+  --highlight: #E1AD01;
+}
+
+/* Topbar */
+.topbar {
+  background: var(--primary);
+  color: white;
+  font-size: 14px;
+}
+
+.topbar .social-icon {
+  color: white;
+  margin-left: 12px;
+  transition: 0.3s;
+}
+
+.topbar .social-icon:hover {
+  color: var(--secondary);
+  transform: translateY(-2px);
+}
+
+/* Navbar */
+.navbar-custom {
+  background: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.navbar-brand {
+  color: var(--primary);
+}
+
+.nav-link {
+  color: #333;
+  margin-right: 15px;
+  position: relative;
+  transition: 0.3s;
+}
+
+.nav-link:hover {
+  color: var(--accent);
+}
+
+.nav-link::after {
+  content: "";
+  width: 0;
+  height: 2px;
+  background: var(--highlight);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  transition: 0.3s;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Icons */
+.nav-icons .icon-btn {
+  color: var(--primary);
+  margin-left: 15px;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.nav-icons .icon-btn:hover {
+  color: var(--highlight);
+  transform: scale(1.2);
+}
+
+/* Animation smooth */
+* {
+  transition: all 0.3s ease-in-out;
+}
