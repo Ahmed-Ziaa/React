@@ -1,364 +1,276 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React from "react";
 import "./Home.css";
+import {
+  FiShoppingBag,
+  FiUser,
+  FiSearch,
+  FiArrowRight,
+  FiStar,
+} from "react-icons/fi";
 
-/* ─── DATA ───────────────────────────────────────────── */
-const slides = [
+const categories = [
   {
     id: 1,
-    eyebrow: "New Arrivals 2025",
-    titleLine1: "Curated for the",
-    titleHighlight: "Discerning",
-    titleLine2: "Few",
-    desc: "Discover our hand-selected collection of luxury essentials — where craftsmanship meets modern refinement.",
-    btnPrimary: "Explore Collection",
-    btnGhost: "View Lookbook",
-    decoIcon: "◇",
-    className: "slide-1",
+    title: "Fashion",
+    icon: "🧥",
+    color: "#FFE7E7",
   },
   {
     id: 2,
-    eyebrow: "Limited Season Offer",
-    titleLine1: "Elegance at",
-    titleHighlight: "Half",
-    titleLine2: "the Price",
-    desc: "Exceptional quality shouldn't be a luxury. Our seasonal sale brings the finest pieces within reach.",
-    btnPrimary: "Shop the Sale",
-    btnGhost: "See All Deals",
-    decoIcon: "◈",
-    className: "slide-2",
+    title: "Electronics",
+    icon: "🎧",
+    color: "#E8F1FF",
   },
   {
     id: 3,
-    eyebrow: "Complimentary Shipping",
-    titleLine1: "Delivered with",
-    titleHighlight: "Care",
-    titleLine2: "Worldwide",
-    desc: "Every order wrapped with precision and shipped with white-glove care — free on all purchases above $50.",
-    btnPrimary: "Start Shopping",
-    btnGhost: "Track My Order",
-    decoIcon: "◉",
-    className: "slide-3",
+    title: "Beauty",
+    icon: "💄",
+    color: "#FFF0DA",
+  },
+  {
+    id: 4,
+    title: "Lifestyle",
+    icon: "⌚",
+    color: "#E8FFF5",
   },
 ];
 
 const products = [
   {
     id: 1,
-    category: "Audio",
-    name: "Obsidian Pro Headphones",
-    price: "$89",
-    oldPrice: "$129",
-    badge: "Sale",
-    badgeClass: "badge-sale",
-    icon: "🎧",
+    name: "Luxury Headphones",
+    price: "$149",
+    oldPrice: "$199",
+    image: "🎧",
+    rating: 5,
   },
   {
     id: 2,
-    category: "Wearables",
-    name: "Lumière Smart Watch",
-    price: "$199",
-    oldPrice: null,
-    badge: null,
-    icon: "⌚",
+    name: "Modern Smart Watch",
+    price: "$249",
+    oldPrice: "$320",
+    image: "⌚",
+    rating: 4,
   },
   {
     id: 3,
-    category: "Mobile",
-    name: "Éclat Ultra Smartphone",
-    price: "$549",
-    oldPrice: null,
-    badge: "New",
-    badgeClass: "badge-new",
-    icon: "📱",
+    name: "Premium Smartphone",
+    price: "$899",
+    oldPrice: "$999",
+    image: "📱",
+    rating: 5,
   },
   {
     id: 4,
-    category: "Computing",
-    name: "Atelier Laptop 15″",
-    price: "$999",
-    oldPrice: "$1,199",
-    badge: "Sale",
-    badgeClass: "badge-sale",
-    icon: "💻",
+    name: "Elegant Laptop",
+    price: "$1199",
+    oldPrice: "$1350",
+    image: "💻",
+    rating: 5,
   },
 ];
 
-const testimonials = [
-  {
-    id: 1,
-    text: "The craftsmanship is extraordinary. Everything arrived impeccably packaged — it felt like unwrapping a gift from a Parisian boutique.",
-    author: "Sarah Mitchell",
-    role: "Verified Buyer",
-    initials: "SM",
-    avatarClass: "avatar-1",
-    stars: 5,
-  },
-  {
-    id: 2,
-    text: "I've tried many online stores but nothing compares to this. The Lumière Watch is a masterpiece and the support team was a delight.",
-    author: "Aisha Khan",
-    role: "Premium Member",
-    initials: "AK",
-    avatarClass: "avatar-2",
-    stars: 5,
-  },
-  {
-    id: 3,
-    text: "Unbeatable quality at this price point. The attention to detail is evident in every product. Already gifted two pieces to close friends.",
-    author: "Fatima Raza",
-    role: "Loyal Customer",
-    initials: "FR",
-    avatarClass: "avatar-3",
-    stars: 4,
-  },
-  {
-    id: 4,
-    text: "My laptop arrived in flawless condition. The seamless checkout, timely updates, and gorgeous packaging made this an unforgettable experience.",
-    author: "Maria Gonzalez",
-    role: "Verified Buyer",
-    initials: "MG",
-    avatarClass: "avatar-4",
-    stars: 5,
-  },
-];
-
-/* ─── STAR ICON ──────────────────────────────────────── */
-const StarIcon = ({ filled }) => (
-  <svg
-    className="star"
-    viewBox="0 0 24 24"
-    fill={filled ? "currentColor" : "none"}
-    stroke="currentColor"
-    strokeWidth="1.5"
-  >
-    <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
-  </svg>
-);
-
-/* ─── CART ICON ──────────────────────────────────────── */
-const CartIcon = () => (
-  <svg className="cart-svg" viewBox="0 0 24 24">
-    <circle cx="9" cy="21" r="1" />
-    <circle cx="20" cy="21" r="1" />
-    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
-  </svg>
-);
-
-/* ─── PRODUCT CARD ───────────────────────────────────── */
-const ProductCard = ({ product }) => (
-  <div className="product-card">
-    {product.badge && (
-      <span className={`product-card-badge ${product.badgeClass}`}>
-        {product.badge}
-      </span>
-    )}
-
-    <div className="product-img-wrap">
-      <span className="product-img-icon">{product.icon}</span>
-      <div className="product-overlay">
-        <button className="overlay-btn" title="Wishlist">♡</button>
-        <button className="overlay-btn" title="Quick View">⊙</button>
-        <button className="overlay-btn" title="Compare">⇄</button>
-      </div>
-    </div>
-
-    <div className="product-info">
-      <p className="product-category">{product.category}</p>
-      <h3 className="product-name">{product.name}</h3>
-      <div className="product-footer">
-        <div className="price-wrap">
-          <span className="price-current">{product.price}</span>
-          {product.oldPrice && (
-            <span className="price-old">{product.oldPrice}</span>
-          )}
-        </div>
-        <button className="btn-add-cart">
-          <CartIcon />
-          Add
-        </button>
-      </div>
-    </div>
-  </div>
-);
-
-/* ─── TESTIMONIAL CARD ───────────────────────────────── */
-const TestimonialCard = ({ testimonial }) => (
-  <div className="testimonial-card">
-    <span className="testimonial-quote-icon">"</span>
-
-    <div className="testimonial-stars">
-      {[1, 2, 3, 4, 5].map((s) => (
-        <StarIcon key={s} filled={s <= testimonial.stars} />
-      ))}
-    </div>
-
-    <p className="testimonial-text">{testimonial.text}</p>
-
-    <div className="testimonial-divider" />
-
-    <div className="testimonial-author">
-      <div className={`author-avatar ${testimonial.avatarClass}`}>
-        {testimonial.initials}
-      </div>
-      <div>
-        <p className="author-name">{testimonial.author}</p>
-        <p className="author-title">{testimonial.role}</p>
-      </div>
-    </div>
-  </div>
-);
-
-/* ─── HOME PAGE ──────────────────────────────────────── */
-const HomePage = () => {
-  const [current, setCurrent] = useState(0);
-
-  const goTo = useCallback(
-    (n) => setCurrent((n + slides.length) % slides.length),
-    []
-  );
-
-  useEffect(() => {
-    const timer = setInterval(() => goTo(current + 1), 5000);
-    return () => clearInterval(timer);
-  }, [current, goTo]);
-
+export default function Home() {
   return (
-    <main>
-      {/* ── HERO SLIDER ── */}
-      <section className="hero-slider" aria-label="Featured collections">
-        {slides.map((slide, i) => (
-          <div
-            key={slide.id}
-            className={`slide ${slide.className} ${i === current ? "active" : ""}`}
-            aria-hidden={i !== current}
-          >
-            <div className="slide-inner">
-              {/* Text */}
-              <div className="slide-content">
-                <div className="slide-eyebrow">
-                  <span className="eyebrow-line" />
-                  <span className="eyebrow-text">{slide.eyebrow}</span>
-                </div>
+    <div className="home">
 
-                <h1 className="slide-title">
-                  {slide.titleLine1}{" "}
-                  <em>{slide.titleHighlight}</em>
-                  <br />
-                  <strong>{slide.titleLine2}</strong>
-                </h1>
+      {/* NAVBAR */}
+      <header className="navbar">
 
-                <p className="slide-desc">{slide.desc}</p>
+        <div className="logo">
+          NovaMart
+        </div>
+{/* 
+        <nav className="nav-links">
+          <a href="/">Home</a>
+          <a href="/">Shop</a>
+          <a href="/">Products</a>
+          <a href="/">About</a>
+          <a href="/">Contact</a>
+        </nav> */}
 
-                <div className="slide-actions">
-                  <button className="btn-hero-primary">
-                    {slide.btnPrimary}
-                    <span className="arrow">→</span>
-                  </button>
-                  <button className="btn-hero-ghost">{slide.btnGhost}</button>
-                </div>
-              </div>
+        <div className="nav-right">
 
-              {/* Decorative rings */}
-              <div className="slide-deco" aria-hidden="true">
-                <div className="deco-ring deco-ring-1" />
-                <div className="deco-ring deco-ring-2" />
-                <div className="deco-ring deco-ring-3" />
-                <div className="deco-center">
-                  <span className="deco-icon">{slide.decoIcon}</span>
-                </div>
-              </div>
-            </div>
+          <div className="search-bar">
+            <FiSearch />
+            <input type="text" placeholder="Search here..." />
           </div>
-        ))}
 
-        {/* Dot nav */}
-        <nav className="slider-nav" aria-label="Slide navigation">
-          {slides.map((_, i) => (
-            <button
-              key={i}
-              className={`slider-dot ${i === current ? "active" : ""}`}
-              onClick={() => goTo(i)}
-              aria-label={`Go to slide ${i + 1}`}
-            />
-          ))}
-        </nav>
+          <button className="login-btn">
+            Login
+          </button>
 
-        {/* Arrow buttons */}
-        <div className="slider-arrows">
-          <button
-            className="slider-arrow-btn"
-            onClick={() => goTo(current - 1)}
-            aria-label="Previous slide"
-          >
-            ←
+          <button className="signup-btn">
+            Register
           </button>
-          <button
-            className="slider-arrow-btn"
-            onClick={() => goTo(current + 1)}
-            aria-label="Next slide"
-          >
-            →
-          </button>
+
+          <div className="icon-btn cart-btn">
+            <FiShoppingBag />
+            <span>3</span>
+          </div>
+
+          <div className="icon-btn">
+            <FiUser />
+          </div>
+
         </div>
 
-        {/* Slide counter */}
-        <div className="slide-counter" aria-hidden="true">
-          <span className="counter-current">0{current + 1}</span>
-          <div className="counter-line" />
-          <span className="counter-total">0{slides.length}</span>
+      </header>
+
+      {/* HERO */}
+      <section className="hero-section">
+
+        <div className="hero-content">
+
+          <span className="hero-badge">
+            New Trend 2026
+          </span>
+
+          <h1>
+            Shop Smarter
+            <br />
+            Live Better
+          </h1>
+
+          <p>
+            Discover premium quality products with elegant
+            design and unbeatable prices for your lifestyle.
+          </p>
+
+          <div className="hero-actions">
+
+            <button className="primary-btn">
+              Start Shopping
+              <FiArrowRight />
+            </button>
+
+            <button className="secondary-btn">
+              Explore Deals
+            </button>
+
+          </div>
+
+          <div className="hero-stats">
+
+            <div>
+              <h3>12K+</h3>
+              <span>Happy Customers</span>
+            </div>
+
+            <div>
+              <h3>500+</h3>
+              <span>Premium Products</span>
+            </div>
+
+            <div>
+              <h3>24/7</h3>
+              <span>Customer Support</span>
+            </div>
+
+          </div>
+
         </div>
+
+        <div className="hero-image-area">
+
+          <div className="main-card">
+            📦
+          </div>
+
+          <div className="floating-card top-card">
+            🎧
+          </div>
+
+          <div className="floating-card bottom-card">
+            ⌚
+          </div>
+
+        </div>
+
       </section>
 
-      {/* ── PRODUCTS ── */}
-      <section className="products-section" aria-labelledby="products-heading">
-        <div className="section-header">
-          <div className="section-eyebrow">
-            <span className="eyebrow-dash" />
-            <span className="section-tag">Featured Products</span>
-            <span className="eyebrow-dash" />
-          </div>
-          <h2 className="section-title" id="products-heading">
-            Handpicked <em>For You</em>
-          </h2>
-          <p className="section-subtitle">
-            Each piece selected for its exceptional quality and timeless design.
-          </p>
+      {/* CATEGORIES */}
+      <section className="categories">
+
+        <div className="section-heading">
+          <span>Top Categories</span>
+          <h2>Browse By Category</h2>
+        </div>
+
+        <div className="category-grid">
+
+          {categories.map((item) => (
+            <div
+              className="category-card"
+              key={item.id}
+              style={{ background: item.color }}
+            >
+              <div className="category-icon">
+                {item.icon}
+              </div>
+
+              <h3>{item.title}</h3>
+            </div>
+          ))}
+
+        </div>
+
+      </section>
+
+      {/* PRODUCTS */}
+      <section className="products-section">
+
+        <div className="section-heading">
+          <span>Best Sellers</span>
+          <h2>Featured Products</h2>
         </div>
 
         <div className="products-grid">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
+
+          {products.map((item) => (
+            <div className="product-card" key={item.id}>
+
+              <div className="product-image">
+                {item.image}
+              </div>
+
+              <div className="product-info">
+
+                <div className="rating">
+
+                  {[...Array(item.rating)].map((_, i) => (
+                    <FiStar key={i} />
+                  ))}
+
+                </div>
+
+                <h3>{item.name}</h3>
+
+                <div className="price-box">
+
+                  <span className="new-price">
+                    {item.price}
+                  </span>
+
+                  <span className="old-price">
+                    {item.oldPrice}
+                  </span>
+
+                </div>
+
+                <button className="add-btn">
+                  Add To Cart
+                </button>
+
+              </div>
+
+            </div>
           ))}
+
         </div>
+
       </section>
 
-      {/* ── TESTIMONIALS ── */}
-      <section
-        className="testimonials-section"
-        aria-labelledby="testimonials-heading"
-      >
-        <div className="section-header">
-          <div className="section-eyebrow">
-            <span className="eyebrow-dash" />
-            <span className="section-tag">Client Stories</span>
-            <span className="eyebrow-dash" />
-          </div>
-          <h2 className="section-title" id="testimonials-heading">
-            Words of <em>Distinction</em>
-          </h2>
-          <p className="section-subtitle">
-            Trusted by thousands of discerning customers across the globe.
-          </p>
-        </div>
-
-        <div className="testimonials-grid">
-          {testimonials.map((t) => (
-            <TestimonialCard key={t.id} testimonial={t} />
-          ))}
-        </div>
-      </section>
-    </main>
+    </div>
   );
-};
-
-export default HomePage;
+}

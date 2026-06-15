@@ -12,11 +12,15 @@ import Footer from './components/Footer'
 import Home from './components/pages/Home'
 import Shop from './components/pages/Shop';
 import Cart from './components/pages/Cart';
-import Login from './components/auth/Login';
-import state from './components/pages/state';
+// import Login from './components/auth/Login';
+// import state from './components/pages/state';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import State from './components/pages/state'
-import UseEffects from './components/pages/UseEffects'
+// import State from './components/pages/state'
+// import UseEffects from './components/pages/UseEffects'
+import Login from './components/auth/Login'
+import Register from './components/auth/Register'
+import Contact from './components/pages/Contact'
+
 function App() {
   
   let siteName = "Ecomerce Bigi Store";
@@ -32,8 +36,11 @@ function App() {
           <Route path='/shop' element={<Shop />} />
           <Route path='/cart' element={<Cart />} />
           <Route path='/login' element={<Login />} />
-          <Route path='/state' element={<State />} />
-          <Route path='/effect' element={<UseEffects />} />
+          {/* <Route path='/state' element={<State />} /> */}
+          {/* <Route path='/effect' element={<UseEffects />} /> */}
+          <Route path='/Contact' element={<Contact/>} />
+           <Route path="/Login" element={<Login />} />
+        <Route path="/Register" element={<Register />} />
         </Routes>
 
         <Footer title={siteName} />

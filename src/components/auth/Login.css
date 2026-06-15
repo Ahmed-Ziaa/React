@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Outfit',sans-serif;
+}
+
+.login-wrapper{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#f5f7fb;
+  padding:20px;
+}
+
+.login-card{
+  width:380px;
+  background:white;
+  padding:40px;
+  border-radius:20px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.08);
+  text-align:center;
+  animation:fadeUp 0.5s ease;
+}
+
+.login-card h2{
+  font-size:28px;
+  margin-bottom:6px;
+}
+
+.login-card p{
+  color:#6b7280;
+  margin-bottom:20px;
+}
+
+.login-card form{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.login-card input{
+  height:48px;
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  padding:0 12px;
+  outline:none;
+  transition:0.3s;
+  background:#fafafa;
+}
+
+.login-card input:focus{
+  border-color:#4f46e5;
+  background:white;
+}
+
+.login-card button{
+  height:48px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(135deg,#4f46e5,#7c3aed);
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.login-card button:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 20px rgba(79,70,229,0.25);
+}
+
+.switch{
+  margin-top:15px;
+  font-size:14px;
+  color:#6b7280;
+}
+
+.switch a{
+  color:#4f46e5;
+  font-weight:600;
+  text-decoration:none;
+}
+
+.back{
+  display:block;
+  margin-top:10px;
+  font-size:13px;
+  color:#9ca3af;
+  text-decoration:none;
+}
+
+.back:hover{
+  color:#111827;
+}
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}

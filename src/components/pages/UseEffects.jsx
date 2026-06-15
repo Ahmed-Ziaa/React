@@ -3,7 +3,13 @@ import React, { useEffect } from 'react'
 function UseEffects() {
   
     useEffect(() => {
-   alert("Show UseEffect")   
+
+        setTimeout(() => {
+           fetch('https://fakestoreapi.com/products/')
+            .then(res=>res.json())            
+            .then(json=>console.log(json))
+        },5000);
+      
     
     }, [])
     

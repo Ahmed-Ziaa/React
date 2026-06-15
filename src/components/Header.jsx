@@ -1,84 +1,151 @@
-import { Link } from "react-router-dom";
 import React from "react";
-import { FaFacebook } from "react-icons/fa";
+import { Link } from "react-router-dom";
+
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaWhatsapp,
+} from "react-icons/fa";
+
+import {
+  FiShoppingBag,
+  FiUser,
+  FiSearch,
+  FiMenu,
+} from "react-icons/fi";
+
+import "./Header.css";
 
 const Header = (props) => {
   return (
     <>
-      {/* Topbar */}
-      <div className="topbar py-2 px-3 d-flex justify-content-between align-items-center">
-        <div className="topbar-left">
-          <span className="me-3">
-            <i className="fas fa-envelope me-2"></i> abcd@.com
-          </span>
-          <span>
-            <i className="fas fa-phone me-2"></i> +192 4553534 
-          </span>
+      {/* TOP HEADER */}
+      <div className="top-header">
+
+        <div className="top-left">
+          <span>Free Shipping Worldwide 🌍</span>
         </div>
 
-        <div className="topbar-right">
-          <a href="#" className="social-icon">
-            <FaFacebook />
+        <div className="top-right">
+
+          <a href="/">
+            <FaFacebookF />
           </a>
-          <a href="#" className="social-icon">
-            <i className="fab fa-whatsapp"></i>
+
+          <a href="/">
+            <FaInstagram />
           </a>
-          <a href="#" className="social-icon">
-            <i className="fab fa-instagram"></i>
+
+          <a href="/">
+            <FaWhatsapp />
           </a>
+
         </div>
+
       </div>
 
-      {/* Navbar */}
-      <nav className="navbar navbar-expand-lg navbar-custom px-3">
-        
-        {/* Logo */}
-        <Link className="navbar-brand fw-bold" to="/">
-          {props.title}
-        </Link>
+      {/* MAIN NAVBAR */}
+      <nav className="main-navbar navbar navbar-expand-lg">
 
-        <button
-          className="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarContent"
-        >
-          <span className="navbar-toggler-icon"></span>
-        </button>
+        <div className="container-fluid">
 
-        <div className="collapse navbar-collapse" id="navbarContent">
-          
-          {/* Left menu */}
-          <ul className="navbar-nav me-auto mb-2 mb-lg-0">
-            <li className="nav-item">
-              <Link className="nav-link active" to="">Home</Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link" to="shop">Product</Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link" to="login">About</Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link" to="state">UseState</Link>
-            </li>
+          {/* LOGO */}
+          <Link className="navbar-brand logo" to="/">
+            {props.title}
+          </Link>
 
-            <li className="nav-item">
-              <Link className="nav-link" to="effect">UseEffect</Link>
-            </li>
-          </ul>
+          {/* MOBILE BUTTON */}
+          <button
+            className="navbar-toggler border-0 shadow-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarContent"
+          >
+            <FiMenu />
+          </button>
 
-          {/* Right icons */}
-          <div className="nav-icons">
-            <Link to="/cart" className="icon-btn">
-              <i className="fas fa-shopping-cart"></i>
-            </Link>
-            <Link to="/login" className="icon-btn">
-              <i className="fas fa-user"></i>
-            </Link>
+          {/* NAVBAR CONTENT */}
+          <div
+            className="collapse navbar-collapse"
+            id="navbarContent"
+          >
+
+            {/* MENU */}
+            <ul className="navbar-nav mx-auto">
+
+              <li className="nav-item">
+                <Link className="nav-link active" to="/">
+                  Home
+                </Link>
+              </li>
+
+              <li className="nav-item">
+                <Link className="nav-link" to="/shop">
+                  Shop
+                </Link>
+              </li>
+
+              <li className="nav-item">
+                <Link className="nav-link" to="/about">
+                  About
+                </Link>
+              </li>
+
+              <li className="nav-item">
+                <Link className="nav-link" to="/contact">
+                  Contact
+                </Link>
+              </li>
+
+            </ul>
+
+            {/* RIGHT SIDE */}
+            <div className="nav-right">
+
+              {/* SEARCH */}
+              <div className="search-box">
+
+                <FiSearch />
+
+                <input
+                  type="text"
+                  placeholder="Search products..."
+                />
+
+              </div>
+
+              {/* LOGIN */}
+              <Link to="/login" className="login-btn">
+                Login
+              </Link>
+
+              {/* REGISTER */}
+              <Link to="/register" className="register-btn">
+                Register
+              </Link>
+
+              {/* CART */}
+              <Link to="/cart" className="icon-circle cart-icon">
+
+                <FiShoppingBag />
+
+                <span className="cart-count">
+                  2
+                </span>
+
+              </Link>
+
+              {/* PROFILE */}
+              <Link to="/login" className="icon-circle">
+                <FiUser />
+              </Link>
+
+            </div>
+
           </div>
 
         </div>
+
       </nav>
     </>
   );
