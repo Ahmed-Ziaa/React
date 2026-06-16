@@ -74,48 +74,6 @@ export default function Home() {
   return (
     <div className="home">
 
-      {/* NAVBAR */}
-      <header className="navbar">
-
-        <div className="logo">
-          NovaMart
-        </div>
-{/* 
-        <nav className="nav-links">
-          <a href="/">Home</a>
-          <a href="/">Shop</a>
-          <a href="/">Products</a>
-          <a href="/">About</a>
-          <a href="/">Contact</a>
-        </nav> */}
-
-        <div className="nav-right">
-
-          <div className="search-bar">
-            <FiSearch />
-            <input type="text" placeholder="Search here..." />
-          </div>
-
-          <button className="login-btn">
-            Login
-          </button>
-
-          <button className="signup-btn">
-            Register
-          </button>
-
-          <div className="icon-btn cart-btn">
-            <FiShoppingBag />
-            <span>3</span>
-          </div>
-
-          <div className="icon-btn">
-            <FiUser />
-          </div>
-
-        </div>
-
-      </header>
 
       {/* HERO */}
       <section className="hero-section">
