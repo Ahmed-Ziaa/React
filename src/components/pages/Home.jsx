@@ -86,7 +86,7 @@ export default function Home() {
 
           <h1>
             Shop Smarter
-            <br />
+            <br/>
             Live Better
           </h1>
 

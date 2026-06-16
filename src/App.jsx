@@ -20,6 +20,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Login from './components/auth/Login'
 import Register from './components/auth/Register'
 import Contact from './components/pages/Contact'
+import About from './components/pages/About'
 
 function App() {
   
@@ -41,6 +42,7 @@ function App() {
           <Route path='/Contact' element={<Contact/>} />
            <Route path="/Login" element={<Login />} />
         <Route path="/Register" element={<Register />} />
+          <Route path="/about" element={<About />} />
         </Routes>
 
         <Footer title={siteName} />
