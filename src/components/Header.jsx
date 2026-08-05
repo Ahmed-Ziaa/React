@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Link } from "react-router-dom";
 
 import {
@@ -15,11 +15,30 @@ import {
 } from "react-icons/fi";
 
 import "./Header.css";
+import { CartContext } from "../contexts/CartContext";
 
 const Header = (props) => {
+
+  // ==========================
+  // Dummy Login Data
+  // ==========================
+  const isLoggedIn = true;
+
+  const user = {
+    name: "Ali Khan",
+  };
+
+  const handleLogout = () => {
+    alert("Logout Successfully");
+  };
+
+  const { cartItems } = useContext(CartContext)
+  const count = cartItems ? cartItems.length : 0
+
   return (
     <>
       {/* TOP HEADER */}
+
       <div className="top-header">
 
         <div className="top-left">
@@ -45,16 +64,19 @@ const Header = (props) => {
       </div>
 
       {/* MAIN NAVBAR */}
+
       <nav className="main-navbar navbar navbar-expand-lg">
 
         <div className="container-fluid">
 
           {/* LOGO */}
+
           <Link className="navbar-brand logo" to="/">
             {props.title}
           </Link>
 
           {/* MOBILE BUTTON */}
+
           <button
             className="navbar-toggler border-0 shadow-none"
             type="button"
@@ -64,13 +86,15 @@ const Header = (props) => {
             <FiMenu />
           </button>
 
-          {/* NAVBAR CONTENT */}
+          {/* NAVBAR */}
+
           <div
             className="collapse navbar-collapse"
             id="navbarContent"
           >
 
             {/* MENU */}
+
             <ul className="navbar-nav mx-auto">
 
               <li className="nav-item">
@@ -100,9 +124,11 @@ const Header = (props) => {
             </ul>
 
             {/* RIGHT SIDE */}
+
             <div className="nav-right">
 
               {/* SEARCH */}
+
               <div className="search-box">
 
                 <FiSearch />
@@ -114,30 +140,92 @@ const Header = (props) => {
 
               </div>
 
-              {/* LOGIN */}
-              <Link to="/login" className="login-btn">
-                Login
-              </Link>
+              {/* LOGIN / PROFILE */}
 
-              {/* REGISTER */}
-              <Link to="/register" className="register-btn">
-                Register
-              </Link>
+              {isLoggedIn ? (
+
+                <div className="dropdown">
+
+                  <button
+                    className="btn profile-btn dropdown-toggle"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                  >
+
+                    <FiUser />
+
+                    <span>{user.name}</span>
+
+                  </button>
+
+                  <ul className="dropdown-menu dropdown-menu-end">
+
+
+                    <li>
+
+                      <Link
+                        className="dropdown-item"
+                        to="/orders"
+                      >
+                        My Orders
+                      </Link>
+
+                    </li>
+
+                    <li>
+                      <hr className="dropdown-divider" />
+                    </li>
+
+                    <li>
+
+                      <button
+                        className="dropdown-item logout-btn"
+                        onClick={handleLogout}
+                      >
+                        Logout
+                      </button>
+
+                    </li>
+
+                  </ul>
+
+                </div>
+
+              ) : (
+
+                <>
+
+                  <Link
+                    to="/login"
+                    className="login-btn"
+                  >
+                    Login
+                  </Link>
+
+                  <Link
+                    to="/register"
+                    className="register-btn"
+                  >
+                    Register
+                  </Link>
+
+                </>
+
+              )}
 
               {/* CART */}
-              <Link to="/cart" className="icon-circle cart-icon">
+
+              <Link
+                to="/cart"
+                className="icon-circle cart-icon"
+              >
 
                 <FiShoppingBag />
 
                 <span className="cart-count">
-                  2
+                  {count}
                 </span>
 
-              </Link>
-
-              {/* PROFILE */}
-              <Link to="/login" className="icon-circle">
-                <FiUser />
               </Link>
 
             </div>
@@ -147,6 +235,7 @@ const Header = (props) => {
         </div>
 
       </nav>
+
     </>
   );
 };

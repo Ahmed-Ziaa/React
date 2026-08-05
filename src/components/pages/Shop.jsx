@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useContext } from 'react'
+import { CartContext } from '../../contexts/CartContext'
 
 function Shop() {
 
@@ -20,6 +21,8 @@ function Shop() {
       })
 
   }, [])
+
+  const { addToCart } = useContext(CartContext)
 
   return (
     <>
@@ -84,9 +87,12 @@ function Shop() {
                     <strong>{element.price}</strong>
                   </p>
 
-                  <a href="/" className="btn btn-outline-info">
+                  <button
+                    className="btn btn-outline-info"
+                    onClick={() => addToCart(element)}
+                  >
                     Add to Cart
-                  </a>
+                  </button>
                 </div>
 
               </div>

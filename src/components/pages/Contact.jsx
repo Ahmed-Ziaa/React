@@ -1,7 +1,41 @@
-import React from "react";
+import React, { useState } from "react";
 import "./Contact.css";
 
 const Contact = () => {
+
+  const [fullname, setFullname] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+
+  const sendFeedback = async (e) => {
+    e.preventDefault();
+
+    const feedback = {
+      fullname,
+      email,
+      message,
+    };
+
+    const response = await fetch("http://localhost:4000/contact", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(feedback),
+    });
+
+    const data = await response.json();
+
+if (response.ok) {
+  alert("Feedback Sent Successfully!");
+
+  setFullname("");
+  setEmail("");
+  setMessage("");
+} 
+console.log(data);
+  };
+
   return (
     <section className="contact-section">
       <div className="container">
@@ -47,7 +81,7 @@ const Contact = () => {
 
               <h2 className="form-title">Contact Us</h2>
 
-              <form>
+              <form onSubmit={sendFeedback}>
 
                 <div className="row">
 
@@ -56,6 +90,9 @@ const Contact = () => {
                       type="text"
                       className="custom-input"
                       placeholder="Your Name"
+                      required
+                      value={fullname}
+                      onChange={(e) => setFullname(e.target.value)}
                     />
                   </div>
 
@@ -64,17 +101,12 @@ const Contact = () => {
                       type="email"
                       className="custom-input"
                       placeholder="Your Email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
                     />
                   </div>
 
-                </div>
-
-                <div className="mb-4">
-                  <input
-                    type="text"
-                    className="custom-input"
-                    placeholder="Subject"
-                  />
                 </div>
 
                 <div className="mb-4">
@@ -82,10 +114,13 @@ const Contact = () => {
                     rows="5"
                     className="custom-input"
                     placeholder="Write Your Message..."
+                    required
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
                   ></textarea>
                 </div>
 
-                <button className="send-btn">
+                <button type="submit" className="send-btn">
                   Send Message
                 </button>
 
@@ -97,18 +132,19 @@ const Contact = () => {
         </div>
 
         {/* Map */}
-<div className="map-wrapper mt-5">
-  <iframe
-    title="Google Map"
-    src="https://maps.google.com/maps?q=Jamshoro%20Sindh%20Pakistan&t=&z=13&ie=UTF8&iwloc=&output=embed"
-    width="100%"
-    height="100%"
-    style={{ border: 0 }}
-    allowFullScreen
-    loading="lazy"
-    referrerPolicy="no-referrer-when-downgrade"
-  ></iframe>
-</div>
+        <div className="map-wrapper mt-5">
+          <iframe
+            title="Google Map"
+            src="https://maps.google.com/maps?q=Jamshoro%20Sindh%20Pakistan&t=&z=13&ie=UTF8&iwloc=&output=embed"
+            width="100%"
+            height="100%"
+            style={{ border: 0 }}
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+
       </div>
     </section>
   );

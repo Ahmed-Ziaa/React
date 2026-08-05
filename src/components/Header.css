@@ -68,7 +68,7 @@ body{
 .logo{
   font-size:30px;
   font-weight:700;
-  color:var(--primary) !important;
+  color:var(--primary)!important;
   text-decoration:none;
 }
 
@@ -79,9 +79,9 @@ body{
 }
 
 .nav-link{
-  color:var(--dark) !important;
+  color:var(--dark)!important;
   font-weight:500;
-  padding:10px 18px !important;
+  padding:10px 18px!important;
   border-radius:12px;
   transition:.3s;
 }
@@ -89,7 +89,7 @@ body{
 .nav-link:hover,
 .nav-link.active{
   background:#eef2ff;
-  color:var(--primary) !important;
+  color:var(--primary)!important;
 }
 
 /* RIGHT SIDE */
@@ -149,12 +149,75 @@ body{
 
 .register-btn{
   background:var(--primary);
-  color:white;
+  color:#fff;
 }
 
 .login-btn:hover,
 .register-btn:hover{
   transform:translateY(-3px);
+}
+
+/* PROFILE BUTTON */
+
+.profile-btn{
+  height:46px;
+  background:#eef2ff!important;
+  border:none!important;
+  border-radius:14px!important;
+  color:var(--primary)!important;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:0 18px!important;
+  font-weight:600;
+  transition:.3s;
+  box-shadow:none!important;
+}
+
+.profile-btn:hover{
+  background:var(--primary)!important;
+  color:#fff!important;
+}
+
+.profile-btn svg{
+  font-size:20px;
+}
+
+.profile-btn::after{
+  margin-left:8px;
+}
+
+/* DROPDOWN */
+
+.dropdown-menu{
+  margin-top:10px!important;
+  border:none!important;
+  border-radius:14px!important;
+  box-shadow:0 15px 35px rgba(0,0,0,.12);
+  overflow:hidden;
+}
+
+.dropdown-item{
+  padding:12px 18px;
+  font-size:15px;
+  transition:.3s;
+}
+
+.dropdown-item:hover{
+  background:#eef2ff;
+  color:var(--primary);
+}
+
+.logout-btn{
+  width:100%;
+  background:none;
+  border:none;
+  text-align:left;
+  color:#ef4444;
+}
+
+.logout-btn:hover{
+  background:#fff5f5;
 }
 
 /* ICONS */
@@ -228,6 +291,12 @@ body{
   .navbar-nav{
     margin-top:20px;
   }
+
+  .profile-btn{
+    width:100%;
+    justify-content:center;
+  }
+
 }
 
 @media(max-width:768px){
@@ -252,4 +321,9 @@ body{
   .register-btn{
     flex:1;
   }
+
+  .profile-btn{
+    width:100%;
+  }
+
 }

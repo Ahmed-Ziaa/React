@@ -21,6 +21,8 @@ import Login from './components/auth/Login'
 import Register from './components/auth/Register'
 import Contact from './components/pages/Contact'
 import About from './components/pages/About'
+import { CartProvider } from './contexts/CartContext'
+
 
 function App() {
   
@@ -29,8 +31,9 @@ function App() {
 
   return (
   <>  
-   <BrowserRouter>
-        <Header title={siteName} />
+     <CartProvider>
+      <BrowserRouter>
+       <Header title={siteName} />
         
         <Routes>
           <Route path='/' element={<Home />} />
@@ -43,10 +46,12 @@ function App() {
            <Route path="/Login" element={<Login />} />
         <Route path="/Register" element={<Register />} />
           <Route path="/about" element={<About />} />
+          <Route path="/Cart" element={<Cart />} />
         </Routes>
 
         <Footer title={siteName} />
       </BrowserRouter>
+   </CartProvider>
 </>
 
     

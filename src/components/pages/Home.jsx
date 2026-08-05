@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useContext } from "react";
+import { CartContext } from "../../contexts/CartContext";
 import "./Home.css";
 import {
   FiShoppingBag,
@@ -71,6 +72,7 @@ const products = [
 ];
 
 export default function Home() {
+  const { addToCart } = useContext(CartContext)
   return (
     <div className="home">
 
@@ -216,7 +218,10 @@ export default function Home() {
 
                 </div>
 
-                <button className="add-btn">
+                <button
+                  className="add-btn"
+                  onClick={() => addToCart(item)}
+                >
                   Add To Cart
                 </button>
 
