@@ -302,27 +302,10 @@ body{
 @media(max-width:768px){
 
   .top-header{
-    font-size:12px;
+    font-size:12
   }
 
-  .top-left{
-    display:none;
-  }
-
-  .top-header{
-    justify-content:center;
-  }
-
-  .logo{
-    font-size:24px;
-  }
-
-  .login-btn,
-  .register-btn{
-    flex:1;
-  }
-
-  .profile-btn{
+    display:nonele-btn{
     width:100%;
   }
 

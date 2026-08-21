@@ -1,47 +1,66 @@
-import React, { useState } from "react";
-// import { Link } from "react-router-dom";
+import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./Login.css";
 
 export default function Login() {
-
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
   const navigate = useNavigate();
 
-  const user = JSON.parse(localStorage.getItem("user"))
+  // Check if user is already logged in
+  useEffect(() => {
+    const user = localStorage.getItem("user");
 
-  if (user) {
-    return navigate("/home");
-  }
+    if (user) {
+      navigate("/");
+    }
+  }, [navigate]);
 
   const loginUser = async (e) => {
     e.preventDefault();
 
-    const user = {
-      email,
-      password,
-    };
+    try {
+      const response = await fetch("http://localhost:4000/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email,
+          password,
+        }),
+      });
 
-    const response = await fetch("http://localhost:4000/login", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(user),
-    });
+      const data = await response.json();
 
-    const data = await response.json();
+      console.log("Login response:", data);
 
-    if (response.ok) {
-      alert("Login Successfully!");
+      if (response.ok) {
+        // Save token
+        localStorage.setItem("token", data.token);
 
-      setEmail("");
-      setPassword("");
-      navigate("/Cart");
+        // Save user
+        localStorage.setItem(
+          "user",
+          JSON.stringify(data.user)
+        );
+
+        alert("Login Successfully!");
+
+        setEmail("");
+        setPassword("");
+
+        // Go to home
+        navigate("/");
+      } else {
+        alert(data.message || "Login failed");
+      }
+
+    } catch (error) {
+      console.error("Login Error:", error);
+      alert("Server error. Please try again.");
     }
-    console.log(data);
   };
 
   return (
@@ -50,6 +69,7 @@ export default function Login() {
       <div className="login-card">
 
         <h2>Welcome Back 👋</h2>
+
         <p>Login to continue shopping</p>
 
         <form onSubmit={loginUser}>
